@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reviews · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="reviews" data-auth="required">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <section class="container page-head">
+      <div class="page-head-row">
+        <div>
+          <span class="badge-private"><i data-lucide="lock"></i> Members only</span>
+          <h1>My reviews</h1>
+          <p>Write, read, edit and delete your movie reviews.</p>
+        </div>
+        <button class="btn btn-primary" id="new-review-btn" type="button"><i data-lucide="pen-line"></i> Write a review</button>
+      </div>
+    </section>
+    <section class="container">
+      <div class="toolbar">
+        <div class="input-icon"><i data-lucide="search"></i><input class="input" id="review-filter" type="search" placeholder="Filter my reviews…" aria-label="Filter my reviews"></div>
+        <select class="input" id="review-sort" aria-label="Sort reviews">
+          <option value="recent">Most recent</option>
+          <option value="high">Highest rated</option>
+          <option value="low">Lowest rated</option>
+          <option value="title">Movie title</option>
+        </select>
+      </div>
+      <div id="review-list" aria-live="polite"></div>
+    </section>
+
+    <!-- CREATE / UPDATE review form -->
+    <dialog class="modal" id="review-modal" aria-labelledby="review-modal-title">
+      <form class="modal-inner" id="review-form" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="review-modal-title">Write a review</h2><button type="button" class="icon-btn" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+        <div class="form-grid">
+          <div class="field" id="movie-field">
+            <label for="movieId">Movie</label>
+            <select class="input" id="movieId" name="movieId" required><option value="">Choose a movie…</option></select>
+            <span class="field-error" data-error-for="movieId"></span>
+          </div>
+          <div class="modal-movie" id="locked-movie" hidden></div>
+          <div class="field">
+            <span class="field-label" id="rating-label">Your rating</span>
+            <div class="star-input" role="radiogroup" aria-labelledby="rating-label">
+              <input type="radio" id="r5" name="rating" value="5"><label for="r5" title="5 stars">★</label>
+              <input type="radio" id="r4" name="rating" value="4"><label for="r4" title="4 stars">★</label>
+              <input type="radio" id="r3" name="rating" value="3"><label for="r3" title="3 stars">★</label>
+              <input type="radio" id="r2" name="rating" value="2"><label for="r2" title="2 stars">★</label>
+              <input type="radio" id="r1" name="rating" value="1"><label for="r1" title="1 star">★</label>
+            </div>
+            <span class="field-error" data-error-for="rating"></span>
+          </div>
+          <div class="field">
+            <label for="headline">Headline</label>
+            <input class="input" id="headline" name="headline" required minlength="3" maxlength="120" placeholder="Sum it up in a line">
+            <span class="field-error" data-error-for="headline"></span>
+          </div>
+          <div class="field">
+            <label for="body">Review</label>
+            <textarea class="input" id="body" name="body" required minlength="10" maxlength="3000" placeholder="What worked? What didn't?"></textarea>
+            <div class="counter"><span id="body-count">0</span>/3000</div>
+            <span class="field-error" data-error-for="body"></span>
+          </div>
+          <label class="check"><input type="checkbox" id="containsSpoilers" name="containsSpoilers"> Contains spoilers</label>
+        </div>
+        <div class="alert alert-error" id="review-error" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="review-save"><i data-lucide="send"></i> Publish review</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/reviews.js"></script>
+</body>
+</html>

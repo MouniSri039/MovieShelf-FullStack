@@ -1,0 +1,350 @@
+{
+  "created_at": "2026-12-03T00:25:22.690Z",
+  "source": "TMDB read-only API (movie search and details)",
+  "requested": 200,
+  "verified": 200,
+  "unique_tmdb_ids": 200,
+  "duplicate_tmdb_ids": [],
+  "industry_counts": {
+    "hollywood": 40,
+    "japanese-cinema": 15,
+    "korean-cinema": 20,
+    "french-cinema": 10,
+    "bollywood": 25,
+    "tollywood": 25,
+    "mollywood": 20,
+    "kollywood": 20,
+    "sandalwood": 10,
+    "british-cinema": 10,
+    "other-international-cinema": 5
+  },
+  "expected_industry_counts": {
+    "bollywood": 25,
+    "tollywood": 25,
+    "mollywood": 20,
+    "kollywood": 20,
+    "sandalwood": 10,
+    "hollywood": 40,
+    "korean-cinema": 20,
+    "japanese-cinema": 15,
+    "british-cinema": 10,
+    "french-cinema": 10,
+    "other-international-cinema": 5
+  },
+  "quota_differences": {},
+  "missing_or_uncertain_metadata": [],
+  "api_lookup_failures": [],
+  "legacy_matches": [
+    {
+      "existing_movie_id": 1,
+      "tmdb_id": 27205,
+      "title": "Inception"
+    },
+    {
+      "existing_movie_id": 2,
+      "tmdb_id": 278,
+      "title": "The Shawshank Redemption"
+    },
+    {
+      "existing_movie_id": 3,
+      "tmdb_id": 129,
+      "title": "Spirited Away"
+    },
+    {
+      "existing_movie_id": 4,
+      "tmdb_id": 496243,
+      "title": "Parasite"
+    },
+    {
+      "existing_movie_id": 5,
+      "tmdb_id": 155,
+      "title": "The Dark Knight"
+    },
+    {
+      "existing_movie_id": 6,
+      "tmdb_id": 76341,
+      "title": "Mad Max: Fury Road"
+    },
+    {
+      "existing_movie_id": 7,
+      "tmdb_id": 313369,
+      "title": "La La Land"
+    },
+    {
+      "existing_movie_id": 8,
+      "tmdb_id": 419430,
+      "title": "Get Out"
+    },
+    {
+      "existing_movie_id": 9,
+      "tmdb_id": 157336,
+      "title": "Interstellar"
+    },
+    {
+      "existing_movie_id": 10,
+      "tmdb_id": 120467,
+      "title": "The Grand Budapest Hotel"
+    },
+    {
+      "existing_movie_id": 11,
+      "tmdb_id": 680,
+      "title": "Pulp Fiction"
+    },
+    {
+      "existing_movie_id": 12,
+      "tmdb_id": 324857,
+      "title": "Spider-Man: Into the Spider-Verse"
+    },
+    {
+      "existing_movie_id": 13,
+      "tmdb_id": 546554,
+      "title": "Knives Out"
+    },
+    {
+      "existing_movie_id": 14,
+      "tmdb_id": 329865,
+      "title": "Arrival"
+    },
+    {
+      "existing_movie_id": 15,
+      "tmdb_id": 238,
+      "title": "The Godfather"
+    },
+    {
+      "existing_movie_id": 16,
+      "tmdb_id": 545611,
+      "title": "Everything Everywhere All at Once"
+    },
+    {
+      "existing_movie_id": 17,
+      "tmdb_id": 244786,
+      "title": "Whiplash"
+    },
+    {
+      "existing_movie_id": 18,
+      "tmdb_id": 354912,
+      "title": "Coco"
+    },
+    {
+      "existing_movie_id": 19,
+      "tmdb_id": 693134,
+      "title": "Dune: Part Two"
+    },
+    {
+      "existing_movie_id": 20,
+      "tmdb_id": 493922,
+      "title": "Hereditary"
+    },
+    {
+      "existing_movie_id": 21,
+      "tmdb_id": 76,
+      "title": "Before Sunrise"
+    },
+    {
+      "existing_movie_id": 22,
+      "tmdb_id": 274,
+      "title": "The Silence of the Lambs"
+    },
+    {
+      "existing_movie_id": 23,
+      "tmdb_id": 872585,
+      "title": "Oppenheimer"
+    },
+    {
+      "existing_movie_id": 24,
+      "tmdb_id": 194,
+      "title": "Amélie"
+    }
+  ],
+  "industry_classification_method": "Primary industry was selected from the curated segment (film language/industry context), then checked against TMDB original_language and production country; country alone was not used.",
+  "genre_mapping": {
+    "supported_movie_shelf_slugs": [
+      "action",
+      "adventure",
+      "animation",
+      "comedy",
+      "crime",
+      "documentary",
+      "drama",
+      "family",
+      "fantasy",
+      "history",
+      "horror",
+      "music",
+      "mystery",
+      "romance",
+      "sci-fi",
+      "thriller",
+      "tv-movie",
+      "war",
+      "western"
+    ],
+    "tmdb_genre_map": {
+      "12": "adventure",
+      "14": "fantasy",
+      "16": "animation",
+      "18": "drama",
+      "27": "horror",
+      "28": "action",
+      "35": "comedy",
+      "36": "history",
+      "37": "western",
+      "53": "thriller",
+      "80": "crime",
+      "99": "documentary",
+      "878": "sci-fi",
+      "9648": "mystery",
+      "10402": "music",
+      "10749": "romance",
+      "10751": "family",
+      "10752": "war",
+      "10770": "tv-movie"
+    },
+    "lossy_tmdb_genres": {
+      "37": "western -> action",
+      "99": "documentary -> drama",
+      "10402": "music -> drama",
+      "10751": "family -> adventure",
+      "10752": "war -> action",
+      "10770": "TV movie -> drama"
+    },
+    "tmdb_genres_used": {
+      "12": {
+        "name": "Adventure",
+        "mapped_slug": "adventure",
+        "count": 20
+      },
+      "14": {
+        "name": "Fantasy",
+        "mapped_slug": "fantasy",
+        "count": 14
+      },
+      "16": {
+        "name": "Animation",
+        "mapped_slug": "animation",
+        "count": 8
+      },
+      "18": {
+        "name": "Drama",
+        "mapped_slug": "drama",
+        "count": 136
+      },
+      "27": {
+        "name": "Horror",
+        "mapped_slug": "horror",
+        "count": 12
+      },
+      "28": {
+        "name": "Action",
+        "mapped_slug": "action",
+        "count": 49
+      },
+      "35": {
+        "name": "Comedy",
+        "mapped_slug": "comedy",
+        "count": 48
+      },
+      "36": {
+        "name": "History",
+        "mapped_slug": "history",
+        "count": 9
+      },
+      "37": {
+        "name": "Western",
+        "mapped_slug": "western",
+        "count": 1
+      },
+      "53": {
+        "name": "Thriller",
+        "mapped_slug": "thriller",
+        "count": 53
+      },
+      "80": {
+        "name": "Crime",
+        "mapped_slug": "crime",
+        "count": 47
+      },
+      "878": {
+        "name": "Science Fiction",
+        "mapped_slug": "sci-fi",
+        "count": 12
+      },
+      "9648": {
+        "name": "Mystery",
+        "mapped_slug": "mystery",
+        "count": 21
+      },
+      "10402": {
+        "name": "Music",
+        "mapped_slug": "music",
+        "count": 7
+      },
+      "10749": {
+        "name": "Romance",
+        "mapped_slug": "romance",
+        "count": 43
+      },
+      "10751": {
+        "name": "Family",
+        "mapped_slug": "family",
+        "count": 11
+      },
+      "10752": {
+        "name": "War",
+        "mapped_slug": "war",
+        "count": 5
+      }
+    },
+    "movieshelf_genre_counts": {
+      "action": 49,
+      "sci-fi": 12,
+      "crime": 47,
+      "drama": 136,
+      "animation": 8,
+      "family": 11,
+      "fantasy": 14,
+      "adventure": 20,
+      "comedy": 48,
+      "thriller": 53,
+      "romance": 43,
+      "mystery": 21,
+      "horror": 12,
+      "music": 7,
+      "history": 9,
+      "war": 5,
+      "western": 1
+    },
+    "lossy_tmdb_genres_used": {},
+    "uncertain_mappings": [],
+    "taxonomy_migration": "002_genre_taxonomy (not applied to the live database)"
+  },
+  "unique_films": 200,
+  "duplicate_checks": {
+    "duplicate_tmdb_ids": [],
+    "duplicate_existing_movie_ids": [],
+    "entry_count": 200
+  },
+  "decade_counts": {
+    "2010s": 72,
+    "1990s": 22,
+    "2000s": 32,
+    "1970s": 7,
+    "2020s": 20,
+    "1950s": 12,
+    "1960s": 8,
+    "1980s": 17,
+    "1940s": 7,
+    "1930s": 3
+  },
+  "legacy_matches_verified": 24,
+  "validation_passed": true,
+  "static_validation_issues": [],
+  "api_connectivity": {
+    "endpoint": "/3/configuration",
+    "http_status": 200
+  },
+  "api_lookup_failure_count": 0,
+  "uncertain_industry_classifications": [],
+  "research_process": "Each candidate was matched by title and year in TMDB movie search, then verified against the movie-details endpoint for exact ID, title, release date, original language, overview, production countries, and every genre. Industry segment was editorially selected and checked against the film language/context plus matching production-country evidence.",
+  "catalog_import_prerequisite": "Apply migration 002_genre_taxonomy before importing entries using the seven added genre slugs."
+}

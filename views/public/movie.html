@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Details · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="movie">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <div id="movie-root"><div class="loading-block"><span class="spinner"></span> Loading movie…</div></div>
+
+    <section class="container section" id="reviews-section" hidden>
+      <div class="reviews-layout">
+        <div>
+          <div class="section-head"><div><span class="eyebrow">Community</span><h2>Reviews</h2></div><div id="review-cta"></div></div>
+          <div id="review-list"></div>
+        </div>
+        <aside class="panel">
+          <h3>Rating breakdown</h3>
+          <div class="rating-bars" id="rating-bars"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section" id="related-section" aria-labelledby="related-title" hidden>
+      <div class="section-head">
+        <div><span class="eyebrow">Keep watching</span><h2 id="related-title">More like this</h2></div>
+        <a class="link-arrow" id="related-link" href="/discover">Browse more <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="movie-grid" id="related-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/movie.js"></script>
+</body>
+</html>

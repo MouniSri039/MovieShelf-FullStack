@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="profile" data-auth="required">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <section class="container page-head">
+      <span class="badge-private"><i data-lucide="lock"></i> Members only</span>
+      <h1>My profile</h1>
+      <p>Manage your account details and password.</p>
+    </section>
+    <section class="container profile-grid">
+      <aside class="panel profile-card" id="profile-card"><div class="loading-block"><span class="spinner"></span></div></aside>
+      <div class="stack">
+        <form class="panel" id="profile-form" novalidate>
+          <div class="panel-head"><h3>Profile details</h3></div>
+          <div class="form-grid">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="p-displayName">Display name</label>
+                <input class="input" id="p-displayName" name="displayName" required minlength="2" maxlength="60">
+                <span class="field-error" data-error-for="displayName"></span>
+              </div>
+              <div class="field">
+                <label for="p-username">Username</label>
+                <input class="input" id="p-username" disabled>
+                <span class="hint">Usernames can't be changed.</span>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="p-email">Email</label>
+                <input class="input" id="p-email" name="email" type="email" required maxlength="120">
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+              <div class="field">
+                <label for="p-genre">Favorite genre</label>
+                <select class="input" id="p-genre" name="favoriteGenreId"><option value="">No favorite</option></select>
+                <span class="field-error" data-error-for="favoriteGenreId"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-bio">Bio</label>
+              <textarea class="input" id="p-bio" name="bio" maxlength="500" rows="3" style="min-height:100px" placeholder="Tell other film fans about your taste"></textarea>
+              <div class="counter"><span id="bio-count">0</span>/500</div>
+              <span class="field-error" data-error-for="bio"></span>
+            </div>
+          </div>
+          <div class="modal-actions"><button class="btn btn-primary" type="submit" id="profile-save"><i data-lucide="save"></i> Save profile</button></div>
+        </form>
+
+        <form class="panel" id="password-form" novalidate>
+          <div class="panel-head"><h3>Change password</h3></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="currentPassword">Current password</label>
+              <input class="input" id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+              <span class="field-error" data-error-for="currentPassword"></span>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="newPassword">New password</label>
+                <input class="input" id="newPassword" name="newPassword" type="password" autocomplete="new-password" required minlength="8">
+                <span class="field-error" data-error-for="newPassword"></span>
+              </div>
+              <div class="field">
+                <label for="confirmNew">Confirm new password</label>
+                <input class="input" id="confirmNew" name="confirmPassword" type="password" autocomplete="new-password" required>
+                <span class="field-error" data-error-for="confirmPassword"></span>
+              </div>
+            </div>
+          </div>
+          <div class="modal-actions"><button class="btn btn-ghost" type="submit" id="password-save"><i data-lucide="key-round"></i> Update password</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/profile.js"></script>
+</body>
+</html>

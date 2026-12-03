@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="register">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <div class="auth-wrap">
+      <div class="auth-art stage" aria-hidden="true">
+        <div class="poster-wall" id="poster-wall"></div>
+        <div class="auth-art-copy">
+          <span class="eyebrow">MovieShelf</span>
+          <h2>Every film you love, on one shelf.</h2>
+          <p>Build your watchlist, rate what you watch and see your viewing habits come to life on your dashboard.</p>
+        </div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <span class="eyebrow">Join free</span>
+          <h1>Create account</h1>
+          <p class="sub">It takes less than a minute.</p>
+          <div class="alert alert-error" id="form-error" role="alert" hidden></div>
+          <form id="register-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="displayName">Display name</label>
+              <input class="input" id="displayName" name="displayName" autocomplete="name" required minlength="2" maxlength="60" placeholder="e.g. Jordan Lee">
+              <span class="field-error" data-error-for="displayName"></span>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="username">Username</label>
+                <input class="input" id="username" name="username" autocomplete="username" required pattern="[A-Za-z0-9_]{3,30}" maxlength="30" placeholder="jordan_lee">
+                <span class="field-error" data-error-for="username"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com">
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input class="input" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+                <button type="button" class="toggle-pw" aria-label="Show password"><i data-lucide="eye"></i></button>
+              </div>
+              <div class="strength" aria-hidden="true"><span id="strength-bar"></span></div>
+              <span class="hint">At least 8 characters, with a letter and a number.</span>
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm password</label>
+              <input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required maxlength="128">
+              <span class="field-error" data-error-for="confirmPassword"></span>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="register-btn"><i data-lucide="user-plus"></i> Create account</button>
+          </form>
+          <p class="auth-foot">Already a member? <a href="/login">Log in</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Movies · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="discover">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <section class="container page-head">
+      <span class="eyebrow">The catalog</span>
+      <h1>Discover movies</h1>
+      <p>Search the MovieShelf catalog and combine country, industry, and genre filters.</p>
+    </section>
+    <section class="container">
+      <div class="panel filters">
+        <div class="filters-top">
+          <label class="sr-only" for="search">Search movies</label>
+          <div class="input-icon"><i data-lucide="search"></i><input class="input" id="search" type="search" placeholder="Search by title or director…" autocomplete="off" maxlength="100"></div>
+          <label class="sr-only" for="country-filter">Filter by country</label>
+          <select class="input" id="country-filter"><option value="">All countries</option></select>
+          <label class="sr-only" for="industry-filter">Filter by industry</label>
+          <select class="input" id="industry-filter"><option value="">All industries</option></select>
+          <label class="sr-only" for="sort">Sort by</label>
+          <select class="input" id="sort">
+            <option value="title">Title A–Z</option>
+            <option value="trending">Trending</option>
+            <option value="popular">Most popular</option>
+            <option value="rating">Highest rated</option>
+            <option value="recent">Recently added</option>
+            <option value="newest">Newest releases</option>
+            <option value="oldest">Oldest releases</option>
+          </select>
+        </div>
+        <div class="chip-row" id="genre-chips" role="group" aria-label="Filter by genre"></div>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="movie-grid" id="movie-grid"></div>
+      <nav class="discover-pagination" id="discover-pagination" aria-label="Movie results pages" hidden>
+        <button class="btn btn-ghost" id="previous-page" type="button">Previous</button>
+        <span id="page-status" aria-live="polite"></span>
+        <button class="btn btn-ghost" id="next-page" type="button">Next</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/discover.js"></script>
+</body>
+</html>

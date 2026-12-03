@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="dashboard" data-auth="required">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <section class="container page-head greeting">
+      <div class="page-head-row">
+        <div>
+          <span class="badge-private"><i data-lucide="lock"></i> Members only</span>
+          <h1 id="greeting">Welcome back</h1>
+          <p id="greeting-sub">Here is what is happening on your shelf.</p>
+        </div>
+        <div class="hero-actions" style="margin:0">
+          <a class="btn btn-ghost" href="/discover"><i data-lucide="compass"></i> Discover</a>
+          <a class="btn btn-primary" href="/reviews?new="><i data-lucide="pen-line"></i> Write a review</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="stat-grid" id="stat-grid">
+        <div class="panel stat-card"><div class="stat-icon"><i data-lucide="check-circle-2"></i></div><div class="stat-value" id="s-watched">–</div><div class="stat-label">Movies watched</div></div>
+        <div class="panel stat-card"><div class="stat-icon"><i data-lucide="bookmark"></i></div><div class="stat-value" id="s-entries">–</div><div class="stat-label">Watchlist entries</div></div>
+        <div class="panel stat-card"><div class="stat-icon"><i data-lucide="message-square-text"></i></div><div class="stat-value" id="s-reviews">–</div><div class="stat-label">Reviews written</div></div>
+        <div class="panel stat-card"><div class="stat-icon"><i data-lucide="star"></i></div><div class="stat-value" id="s-avg">–</div><div class="stat-label">Average rating</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3>Monthly viewing</h3><span class="faint" id="hours-watched"></span></div>
+          <div class="chart-box"><canvas id="monthly-chart" aria-label="Movies watched per month"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Favorite genres</h3></div>
+          <div class="chart-box"><canvas id="genre-chart" aria-label="Favorite genres"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Recent activity</h3><a href="/watchlist">Watchlist</a></div>
+          <ul class="activity-list" id="activity-list"></ul>
+        </div>
+        <div class="stack">
+          <div class="panel">
+            <div class="panel-head"><h3>Your ratings</h3><a href="/reviews">My reviews</a></div>
+            <div class="chart-box sm"><canvas id="rating-chart" aria-label="Your rating distribution"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Up next</h3><a href="/watchlist">See all</a></div>
+            <div class="up-next" id="up-next"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/dashboard.js"></script>
+</body>
+</html>

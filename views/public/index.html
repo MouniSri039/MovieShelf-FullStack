@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="home">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <h1 class="sr-only">MovieShelf: Discover. Track. Review.</h1>
+
+    <!-- Featured movie hero (carousel, filled by home.js from the database) -->
+    <section class="hero stage" id="hero" aria-roledescription="carousel" aria-label="Featured movies">
+      <div class="hero-skeleton" id="hero-skeleton" aria-hidden="true"></div>
+    </section>
+
+    <div class="container"><div class="stat-strip" id="stat-strip" aria-label="Catalog statistics">
+      <div><strong id="stat-movies">–</strong><span>Movies</span></div>
+      <div><strong id="stat-genres">–</strong><span>Genres</span></div>
+      <div><strong id="stat-reviews">–</strong><span>Reviews</span></div>
+      <div><strong id="stat-avg">–</strong><span>Avg. rating</span></div>
+    </div></div>
+
+    <section class="section container" id="trending" aria-labelledby="trending-title">
+      <div class="section-head">
+        <div><span class="eyebrow">This month</span><h2 id="trending-title">Trending movies</h2>
+          <p class="section-sub">What members are reviewing and saving right now.</p></div>
+        <div class="rail-nav">
+          <a class="link-arrow" href="/discover?sort=trending">See all <i data-lucide="arrow-right"></i></a>
+          <button class="icon-btn rail-prev" type="button" aria-label="Scroll trending movies left" disabled><i data-lucide="chevron-left"></i></button>
+          <button class="icon-btn rail-next" type="button" aria-label="Scroll trending movies right"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="rail"><div class="rail-track" role="region" aria-label="Trending movies" tabindex="0"></div></div>
+    </section>
+
+    <section class="section container" id="popular" aria-labelledby="popular-title">
+      <div class="section-head">
+        <div><span class="eyebrow">All time</span><h2 id="popular-title">Popular movies</h2>
+          <p class="section-sub">The films the community saves and reviews the most.</p></div>
+        <div class="rail-nav">
+          <a class="link-arrow" href="/discover?sort=popular">See all <i data-lucide="arrow-right"></i></a>
+          <button class="icon-btn rail-prev" type="button" aria-label="Scroll popular movies left" disabled><i data-lucide="chevron-left"></i></button>
+          <button class="icon-btn rail-next" type="button" aria-label="Scroll popular movies right"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="rail"><div class="rail-track" role="region" aria-label="Popular movies" tabindex="0"></div></div>
+    </section>
+
+    <section class="section container" id="top-rated" aria-labelledby="top-rated-title">
+      <div class="section-head">
+        <div><span class="eyebrow">Critics' corner</span><h2 id="top-rated-title">Top rated</h2>
+          <p class="section-sub">Ranked by the average star rating from member reviews.</p></div>
+        <div class="rail-nav">
+          <a class="link-arrow" href="/discover?sort=rating">See all <i data-lucide="arrow-right"></i></a>
+          <button class="icon-btn rail-prev" type="button" aria-label="Scroll top rated movies left" disabled><i data-lucide="chevron-left"></i></button>
+          <button class="icon-btn rail-next" type="button" aria-label="Scroll top rated movies right"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="rail"><div class="rail-track" role="region" aria-label="Top rated movies" tabindex="0"></div></div>
+    </section>
+
+    <section class="section container" id="genres" aria-labelledby="genres-title">
+      <div class="section-head">
+        <div><span class="eyebrow">Find your mood</span><h2 id="genres-title">Browse by genre</h2></div>
+        <a class="link-arrow" href="/discover">All movies <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="genre-tiles" id="genre-tiles"></div>
+    </section>
+
+    <section class="section container" id="recent" aria-labelledby="recent-title">
+      <div class="section-head">
+        <div><span class="eyebrow">Just arrived</span><h2 id="recent-title">Recently added</h2></div>
+        <a class="link-arrow" href="/discover?sort=recent">See all <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="movie-grid" id="recent-grid"></div>
+    </section>
+
+    <section class="container">
+      <div class="cta-band" id="cta-band">
+        <span class="eyebrow">Members get more</span>
+        <h2>Your shelf is waiting</h2>
+        <p>Create an account to unlock your dashboard, watchlist, reviews and viewing statistics.</p>
+        <div class="hero-actions"><a class="btn btn-primary btn-lg" href="/register">Join MovieShelf</a><a class="btn btn-ghost btn-lg" href="/login">Log in</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/home.js"></script>
+</body>
+</html>

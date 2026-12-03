@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Watchlist · MovieShelf</title>
+  <meta name="description" content="MovieShelf — Discover. Track. Review.">
+  <!-- Applies the saved theme (dark by default) before the page paints: no flash of the wrong theme -->
+  <script src="/js/theme-init.js"></script>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="watchlist" data-auth="required">
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><div class="container nav"><a class="brand" href="/"><span class="brand-text">Movie<span>Shelf</span></span></a></div></header>
+
+  <main id="main">
+    <section class="container page-head">
+      <div class="page-head-row">
+        <div>
+          <span class="badge-private"><i data-lucide="lock"></i> Members only</span>
+          <h1>My watchlist</h1>
+          <p>Everything you plan to watch, are watching, or have already seen.</p>
+        </div>
+        <button class="btn btn-primary" id="add-btn" type="button"><i data-lucide="plus"></i> Add movie</button>
+      </div>
+    </section>
+    <section class="container">
+      <div class="tabs" role="tablist" id="status-tabs">
+        <button class="tab active" data-status="" role="tab" aria-selected="true">All <span class="count" data-count="all">0</span></button>
+        <button class="tab" data-status="plan_to_watch" role="tab" aria-selected="false">Plan to watch <span class="count" data-count="plan_to_watch">0</span></button>
+        <button class="tab" data-status="watching" role="tab" aria-selected="false">Watching <span class="count" data-count="watching">0</span></button>
+        <button class="tab" data-status="watched" role="tab" aria-selected="false">Watched <span class="count" data-count="watched">0</span></button>
+      </div>
+      <div id="entry-list" class="entry-list" aria-live="polite"></div>
+    </section>
+
+    <!-- CREATE: add a movie to the watchlist -->
+    <dialog class="modal" id="add-modal" aria-labelledby="add-title">
+      <div class="modal-inner">
+        <div class="modal-header"><h2 class="modal-title" id="add-title">Add to watchlist</h2><button class="icon-btn" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="add-status">Add as</label>
+            <select class="input" id="add-status">
+              <option value="plan_to_watch">Plan to watch</option>
+              <option value="watching">Watching</option>
+              <option value="watched">Watched</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-search">Find a movie</label>
+            <div class="input-icon"><i data-lucide="search"></i><input class="input" id="add-search" type="search" placeholder="Search the catalog…" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="search-results" id="add-results"></div>
+      </div>
+    </dialog>
+
+    <!-- UPDATE: edit an entry -->
+    <dialog class="modal" id="edit-modal" aria-labelledby="edit-title">
+      <form class="modal-inner" id="edit-form" novalidate>
+        <div class="modal-header"><h2 class="modal-title" id="edit-title">Edit entry</h2><button type="button" class="icon-btn" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+        <div class="modal-movie" id="edit-movie"></div>
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="edit-status">Status</label>
+              <select class="input" id="edit-status" name="status">
+                <option value="plan_to_watch">Plan to watch</option>
+                <option value="watching">Watching</option>
+                <option value="watched">Watched</option>
+              </select>
+            </div>
+            <div class="field" id="watched-field">
+              <label for="edit-date">Watched on</label>
+              <input class="input" type="date" id="edit-date" name="watchedOn">
+            </div>
+          </div>
+          <div class="field">
+            <label for="edit-notes">Notes <span class="faint">(optional)</span></label>
+            <textarea class="input" id="edit-notes" name="notes" maxlength="500" rows="3" style="min-height:90px" placeholder="Who recommended it? Where to stream it?"></textarea>
+            <div class="counter"><span id="notes-count">0</span>/500</div>
+          </div>
+        </div>
+        <div class="alert alert-error" id="edit-error" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="edit-save"><i data-lucide="save"></i> Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pages/watchlist.js"></script>
+</body>
+</html>

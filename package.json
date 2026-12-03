@@ -1,0 +1,29 @@
+{
+  "name": "movieshelf",
+  "version": "1.0.0",
+  "description": "MovieShelf - Discover. Track. Review. A full-stack movie discovery, watchlist and review platform.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "node database/setup.js",
+    "db:check": "node database/check.js",
+    "db:migrate": "node database/migrate.js",
+    "catalog:import": "node scripts/import-tmdb.js",
+    "test:migrations": "node --test tests/migration.test.js",
+    "test:discover": "node --test tests/movie-discover.test.js",
+    "test:posters": "node --test tests/poster-compatibility.test.js",
+    "test:catalog-import": "node --test tests/catalog-importer.test.js",
+    "test": "node tests/security.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.5"
+  }
+}
