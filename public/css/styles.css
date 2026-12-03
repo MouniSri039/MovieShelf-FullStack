@@ -274,6 +274,10 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex-shrink: 0; stroke-w
 .footer-col.genres ul { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.4rem 0 2rem; border-top: 1px solid var(--border); color: var(--text-faint); font-size: .84rem; }
 .footer-bottom p { margin: 0; }
+.tmdb-credit { display: flex; align-items: center; gap: .85rem; flex-basis: 100%; }
+.tmdb-credit a { display: inline-flex; flex: 0 0 auto; }
+.tmdb-credit img { display: block; width: 96px; height: auto; }
+.tmdb-credit p { max-width: 42rem; }
 @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .footer-top { grid-template-columns: 1fr; gap: 2rem; } }
 

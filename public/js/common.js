@@ -636,6 +636,13 @@
         <div class="footer-bottom">
           <p>© ${new Date().getFullYear()} MovieShelf. All rights reserved.</p>
           <p>Graduate Web Development Final Project</p>
+          <section class="tmdb-credit" aria-label="Credits">
+            <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">
+              <img src="/images/tmdb-logo.svg" alt="TMDB logo" width="96" height="69" loading="lazy">
+            </a>
+            <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+            <p class="sr-only">TMDB logo by Travis Bell, sourced from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+          </section>
         </div>
       </div>`;
     MS.genres().then((list) => {
